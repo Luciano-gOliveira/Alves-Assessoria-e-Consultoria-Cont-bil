@@ -154,7 +154,30 @@
             opacity: 0.78;
         }
 
+        /* Véu escuro extra no mobile para dar contraste máximo aos textos sobre 3D e grade */
+        .hero-mobile-scrim {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(7, 16, 34, 0.78) 0%,
+                rgba(7, 16, 34, 0.66) 55%,
+                rgba(7, 16, 34, 0.86) 100%
+            );
+        }
+
         @media (max-width: 1023px) {
+            .hero-bg-photo {
+                background-image:
+                    linear-gradient(180deg, rgba(7, 16, 34, 0.95) 0%, rgba(7, 16, 34, 0.90) 55%, rgba(7, 16, 34, 0.95) 100%),
+                    url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=75');
+            }
+            .hero-mobile-scrim {
+                opacity: 1;
+            }
             #hero-3d-canvas {
                 right: -18%;
                 top: 4%;
@@ -162,13 +185,13 @@
                 height: 52%;
             }
             #hero-3d-canvas.ready {
-                opacity: 0.36;
+                opacity: 0.16;
             }
         }
 
         /* Glassmorphism para o painel da Hero */
         .glass-panel {
-            background: rgba(15, 28, 56, 0.76);
+            background: rgba(15, 28, 56, 0.82);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -368,6 +391,9 @@
         <!-- Cena 3D Geométrica em Three.js -->
         <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
 
+        <!-- Véu escuro de contraste no mobile -->
+        <div class="hero-mobile-scrim" aria-hidden="true"></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
@@ -381,7 +407,7 @@
                     </div>
 
                     <!-- Título Principal -->
-                    <h1 data-hero-delay="180" class="hero-stagger font-display font-extrabold text-[1.85rem] sm:text-5xl lg:text-[3.3rem] text-white leading-[1.14] tracking-tight">
+                    <h1 data-hero-delay="180" class="hero-stagger font-display font-extrabold text-[1.85rem] sm:text-5xl lg:text-[3.3rem] text-white leading-[1.14] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
                         Sua empresa blindada, sua gestão
                         <span class="text-skyaccent-400">
                             lucrativa e sem burocracia.
@@ -389,7 +415,7 @@
                     </h1>
 
                     <!-- Subtítulo -->
-                    <p data-hero-delay="280" class="hero-stagger text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                    <p data-hero-delay="280" class="hero-stagger text-sm sm:text-lg text-slate-200 leading-relaxed max-w-2xl drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
                         Na <strong class="text-white font-semibold">Alves Assessoria e Consultoria</strong>, unimos rigor técnico e visão estratégica para cuidar de toda a retaguarda contábil, fiscal e financeira do seu negócio.
                     </p>
 
@@ -408,19 +434,19 @@
                     <div data-hero-delay="480" class="hero-stagger pt-5 sm:pt-8 mt-4 sm:mt-8 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-6">
                         <div>
                             <h2 class="font-display font-bold text-white text-sm sm:text-base">Foco Estratégico</h2>
-                            <p class="text-xs sm:text-sm text-slate-300/90 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
                                 Planejamento tributário e eficiência de ponta a ponta.
                             </p>
                         </div>
                         <div>
                             <h2 class="font-display font-bold text-white text-sm sm:text-base">Segurança Jurídica</h2>
-                            <p class="text-xs sm:text-sm text-slate-300/90 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
                                 Conformidade total e tranquilidade perante o Fisco.
                             </p>
                         </div>
                         <div>
                             <h2 class="font-display font-bold text-white text-sm sm:text-base">Atendimento Ágil</h2>
-                            <p class="text-xs sm:text-sm text-slate-300/90 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
                                 Canais diretos e suporte próximo ao empresário.
                             </p>
                         </div>
@@ -1148,7 +1174,7 @@
     </footer>
 
     <!-- Botão Flutuante do WhatsApp -->
-    <a href="https://wa.me/5592999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Alves%20Assessoria%20%26%20Consultoria%20e%20gostaria%20de%20falar%20com%20um%20especialista."
+    <a href="https://wa.me/5592991766631?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Alves%20Assessoria%20%26%20Consultoria%20e%20gostaria%20de%20falar%20com%20um%20especialista."
        target="_blank"
        rel="noopener noreferrer"
        aria-label="Falar pelo WhatsApp"
@@ -1683,7 +1709,7 @@
                     return;
                 }
 
-                const numeroEscritorio = '5592999999999';
+                const numeroEscritorio = '5592991766631';
                 const linhasMensagem = [
                     'Olá, equipe da *Alves Assessoria & Consultoria*!',
                     '',
